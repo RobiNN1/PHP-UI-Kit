@@ -23,13 +23,13 @@
     "source": "https://github.com/RobiNN1/PHP-UI-Kit"
   },
   "require": {
-    "php": ">=8.2",
-    "twig/twig": "^3.21"
+    "php": ">=8.5",
+    "twig/twig": "^3.32"
   },
   "require-dev": {
     "gajus/dindent": "^2.0",
-    "phpstan/phpstan": "^2.1",
-    "phpunit/phpunit": "^11.5"
+    "phpstan/phpstan": "^2.4",
+    "phpunit/phpunit": "^13.5"
   },
   "minimum-stability": "dev",
   "prefer-stable": true,

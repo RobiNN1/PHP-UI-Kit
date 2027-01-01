@@ -11,6 +11,7 @@ namespace RobiNN\UiKit\Tests\Components;
 use PHPUnit\Framework\TestCase;
 use ReflectionException;
 use ReflectionMethod;
+use ReflectionProperty;
 use RobiNN\UiKit\Components\Component;
 use RobiNN\UiKit\UiKit;
 
@@ -23,7 +24,7 @@ final class ComponentTest extends TestCase {
      * @throws ReflectionException
      */
     private function callMethod(object $object, string $name, mixed ...$args): mixed {
-        return (new ReflectionMethod($object, $name))->invokeArgs($object, $args);
+        return new ReflectionMethod($object, $name)->invokeArgs($object, $args);
     }
 
     protected function setUp(): void {
@@ -40,9 +41,11 @@ final class ComponentTest extends TestCase {
             'one'          => 1,
             'string'       => 'test',
             'empty-string' => '',
+            'quotes'       => '"a" & \'b\'',
+            'encoded'      => '&quot;',
         ]);
 
-        $this->assertSame('no_value zero="0" one="1" string="test" empty-string=""', $attributes);
+        $this->assertSame('no_value zero="0" one="1" string="test" empty-string="" quotes="&quot;a&quot; &amp; \'b\'" encoded="&quot;"', $attributes);
     }
 
     /**
@@ -58,5 +61,17 @@ final class ComponentTest extends TestCase {
         ]);
 
         $this->assertSame('value2', $this->callMethod($this->component, 'getOption', 'array', 'primary', 'test'));
+        $this->assertSame('value1', $this->callMethod($this->component, 'getOption', 'array', 'unknown', 'test'));
+        $this->assertSame('value1', $this->callMethod($this->component, 'getOption', 'array', null, 'test'));
+    }
+
+    /**
+     * @throws ReflectionException
+     */
+    public function testAttributesWithoutDefaultOption(): void {
+        $this->component->uikit = new UiKit();
+        $this->component->attributes(['a' => 'b']);
+
+        $this->assertSame(['attributes' => ['a' => 'b']], new ReflectionProperty($this->component, 'options')->getValue($this->component));
     }
 }

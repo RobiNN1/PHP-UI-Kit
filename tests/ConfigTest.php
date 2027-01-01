@@ -40,6 +40,12 @@ final class ConfigTest extends TestCase {
         $this->assertSame($value, $this->config->getFramework());
     }
 
+    public function testFrameworkPathFromConstructor(): void {
+        $config = new Config(['framework_paths' => ['bootstrap5' => '../custom']]);
+
+        $this->assertSame('../custom', $config->getFrameworkPath('bootstrap5'));
+    }
+
     public function testFrameworkPathSetterGetter(): void {
         $framework = 'tailwind';
         $value = '../tailwind';

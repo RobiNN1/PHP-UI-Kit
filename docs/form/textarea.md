@@ -1,11 +1,11 @@
 # textarea()
 
-Render textarea field.
+Show a textarea field.
 
 ---
 
 ```php {.function-name}
-textarea( string $name [, string $label = '', mixed $value = '', array $options = [] ] ) : string
+textarea( string $name [, string $label = '', string|int $value = '', array $options = [] ] ) : Component
 ```
 
 ## Parameters
@@ -20,22 +20,22 @@ $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name                | Type   | Default | Description                                                                            |
-|---------------------|--------|---------|----------------------------------------------------------------------------------------|
-| id                  | string | ''      | Wrapper ID.                                                                            |
-| class               | string | ''      | Class for wrapper.                                                                     |
-| attributes          | array  | []      | Array of custom attributes.                                                            |
-| textarea_id         | string | $name   | Textarea ID.                                                                           |
-| textarea_class      | string | ''      | Textarea class.                                                                        |
-| textarea_attributes | array  | []      | Array of custom attributes for textarea.                                               |
-| placeholder         | string | ''      | Placeholder.                                                                           |
-| state               | string | ''      | Validation state. Possible value: success/error                                        |
-| feedback_text       | string | ''      | Custom feedback text. Do validation in your code and then set state and feedback text. |
-| required            | bool   | false   | Required.                                                                              |
-| disabled            | bool   | false   | Disabled.                                                                              |
-| readonly            | bool   | false   | Readonly.                                                                              |
-| help_text           | string | ''      | Custom help text.                                                                      |
-| rows                | int    | 4       | Textarea rows.                                                                         |
+| Name                | Type   | Default | Description                                                                                     |
+|---------------------|--------|---------|-------------------------------------------------------------------------------------------------|
+| id                  | string | ''      | Wrapper ID.                                                                                     |
+| class               | string | ''      | Class for wrapper.                                                                              |
+| attributes          | array  | []      | Associative array of custom attributes.                                                         |
+| textarea_id         | string | $name   | Textarea ID.                                                                                    |
+| textarea_class      | string | ''      | Textarea class.                                                                                 |
+| textarea_attributes | array  | []      | Associative array of custom attributes for the textarea.                                        |
+| placeholder         | string | ''      | Text shown when the field is empty.                                                             |
+| state               | string | ''      | Validation state. Possible values: `success`, `error`.                                          |
+| feedback_text       | string | ''      | Text for the validation state. Validate the value in your code, then set `state` and this text. |
+| required            | bool   | false   | Make the field required.                                                                        |
+| disabled            | bool   | false   | Make the field disabled.                                                                        |
+| readonly            | bool   | false   | Make the field read-only.                                                                       |
+| help_text           | string | ''      | Help text below the field.                                                                      |
+| rows                | int    | 4       | Number of rows.                                                                                 |
 
 ## Basic Usage
 
@@ -92,7 +92,7 @@ echo textarea('textarea-help', 'Textarea with help text', '', [
 
 echo textarea('textarea-feedback-help', 'Textarea with feedback and help text', '', [
     'state'         => 'error',
-    'feedback_text' => 'Please select text',
+    'feedback_text' => 'Please enter text',
     'help_text'     => 'Something..',
 ]);
 ```
@@ -115,7 +115,7 @@ echo textarea('textarea-feedback-help', 'Textarea with feedback and help text', 
 <div class="mb-1">
     <label for="textarea-feedback-help" class="form-label">Textarea with feedback and help text</label>
     <textarea id="textarea-feedback-help" name="textarea-feedback-help" rows="4" class="form-control is-invalid"></textarea>
-    <div class="invalid-feedback">Please select text</div>
+    <div class="invalid-feedback">Please enter text</div>
     <div class="form-text">Something..</div>
 </div>
 ```

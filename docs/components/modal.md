@@ -1,42 +1,47 @@
 # modal()
 
-Show interactive dialogs and notifications or any content.
+Show any content in a dialog over the page.
 
 ---
 
 ```php {.function-name}
-modal( string $id, array $content [, array $options = [] ] ) : string
+modal( string $id, array $content [, array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
-$id (string) (Required) The ID of Modal.
+$id (string) (Required) Modal ID. It must be unique on the page.
 
-$content (array) (Required) Associative array.
+$content (array) (Required) Associative array with the content of the modal.
 
-Options for content:
+Available keys:
 
-| Name   | Type   | Default | Description     |
-|--------|--------|---------|-----------------|
-| header | string | ''      | Header content. |
-| title  | string | ''      | Modal title     |
-| body   | string | ''      | Modal body.     |
-| footer | string | ''      | Modal footer.   |
+| Name   | Type   | Default | Description                                       |
+|--------|--------|---------|---------------------------------------------------|
+| header | string | ''      | Additional header content, shown after the title. |
+| title  | string | ''      | Modal title.                                      |
+| body   | string | ''      | Modal body.                                       |
+| footer | string | ''      | Modal footer.                                     |
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name         | Type   | Default   | Description                                                |
-|--------------|--------|-----------|------------------------------------------------------------|
-| id           | string | ''        | Wrapper ID.                                                |
-| class        | string | ''        | Class for wrapper.                                         |
-| attributes   | array  | []        | Array of custom attributes.                                |
-| size         | string | 'default' | Modal size. Possible value: default/sm/lg/fullscreen       |
-| button       | array  | []        | Button options, see [available button options](button.md). |
-| hide_button  | bool   | false     | Hide trigger button.                                       |
-| close_button | bool   | true      | Show close button.                                         |
-| always_open  | bool   | false     | Always open.                                               |
+| Name         | Type   | Default   | Description                                                                                  |
+|--------------|--------|-----------|----------------------------------------------------------------------------------------------|
+| class        | string | ''        | Class for wrapper.                                                                           |
+| attributes   | array  | []        | Associative array of custom attributes.                                                      |
+| size         | string | 'default' | Modal size. Possible values: `default`, `sm`, `lg`, `fullscreen`.                            |
+| button       | array  | []        | Trigger button. `title` is required, for the rest see [available button options](button.md). |
+| hide_button  | bool   | false     | Do not show the trigger button.                                                              |
+| close_button | bool   | true      | Show the close button in the header.                                                         |
+| always_open  | bool   | false     | Open the modal automatically when the page is loaded.                                        |
+
+> If `button` is not set, the modal has no trigger button and opens automatically.
+>
+> To open the modal from your own element instead, set `button` together with `hide_button`.
+>
+> Automatic opening needs JS code that is added to the page by [`layout()`](../layout/layout.md).
 
 ## Basic Usage
 
@@ -44,10 +49,10 @@ $options (array) (Optional) Additional options.
 echo modal('example', [
     'title'  => 'Modal title',
     'body'   => 'Modal body',
-    'footer' => button('Close', 'button', ['attributes' => ['data-bs-dismiss' => 'modal',],]).
-                button('Save', 'button', ['color' => 'success',]),
+    'footer' => button('Close', 'button', ['attributes' => ['data-bs-dismiss' => 'modal']]).
+                button('Save', 'button', ['color' => 'success']),
 ], [
-    'button' => ['title' => 'Open Modal',],
+    'button' => ['title' => 'Open Modal'],
 ]);
 ```
 
@@ -76,33 +81,33 @@ echo modal('example', [
 
 ```php
 echo modal('example-sm', [
-    'title'  => 'Modal title',
-    'body'   => 'Modal body',
+    'title' => 'Modal title',
+    'body'  => 'Modal body',
 ], [
-    'button' => ['title' => 'Open Small Modal',],
+    'button' => ['title' => 'Open Small Modal'],
     'size'   => 'sm',
 ]);
 
 echo modal('example-default', [
-    'title'  => 'Modal title',
-    'body'   => 'Modal body',
+    'title' => 'Modal title',
+    'body'  => 'Modal body',
 ], [
-    'button' => ['title' => 'Open Default Modal',],
+    'button' => ['title' => 'Open Default Modal'],
 ]);
 
 echo modal('example-lg', [
-    'title'  => 'Modal title',
-    'body'   => 'Modal body',
+    'title' => 'Modal title',
+    'body'  => 'Modal body',
 ], [
-    'button' => ['title' => 'Open Large Modal',],
+    'button' => ['title' => 'Open Large Modal'],
     'size'   => 'lg',
 ]);
 
 echo modal('example-fullscreen', [
-    'title'  => 'Modal title',
-    'body'   => 'Modal body',
+    'title' => 'Modal title',
+    'body'  => 'Modal body',
 ], [
-    'button' => ['title' => 'Open Full Screen Modal',],
+    'button' => ['title' => 'Open Full Screen Modal'],
     'size'   => 'fullscreen',
 ]);
 ```
@@ -125,7 +130,7 @@ echo modal('example-fullscreen', [
 
 <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modal-example-default">Open Default Modal</button>
 <div class="modal fade" id="modal-example-default" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-default">
+    <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Modal title</h5>

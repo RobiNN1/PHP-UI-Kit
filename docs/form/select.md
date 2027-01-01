@@ -1,11 +1,11 @@
 # select()
 
-Show select field.
+Show a select field.
 
 ---
 
 ```php {.function-name}
-select( string $name [, string $label = '', mixed $value = '', array $items = [], array $options = [] ] ) : string
+select( string $name [, string $label = '', string|int $value = '', array $items = [], array $options = [] ] ) : Component
 ```
 
 ## Parameters
@@ -14,30 +14,30 @@ $name (string) (Required) Select name.
 
 $label (string) (Optional) Select label.
 
-$value (string|int) (Optional) Select value.
+$value (string|int) (Optional) Value of the selected option.
 
-$items (array) (Optional) Select options - array or associative array.
+$items (array) (Optional) Associative array `option-value => title`.
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name              | Type   | Default   | Description                                                                            |
-|-------------------|--------|-----------|----------------------------------------------------------------------------------------|
-| id                | string | ''        | Wrapper ID.                                                                            |
-| class             | string | ''        | Class for wrapper.                                                                     |
-| attributes        | array  | []        | Array of custom attributes.                                                            |
-| select_id         | string | $name     | Select ID.                                                                             |
-| select_class      | string | ''        | Select class.                                                                          |
-| select_attributes | array  | []        | Array of custom attributes for select.                                                 |
-| placeholder       | string | ''        | Placeholder.                                                                           |
-| size              | string | 'default' | Select size. Possible value: default/sm/lg                                             |
-| state             | string | ''        | Validation state. Possible value: success/error                                        |
-| feedback_text     | string | ''        | Custom feedback text. Do validation in your code and then set state and feedback text. |
-| required          | bool   | false     | Required.                                                                              |
-| disabled          | bool   | false     | Disabled.                                                                              |
-| help_text         | string | ''        | Custom help text.                                                                      |
-| multiple          | bool   | false     | Multiple.                                                                              |
+| Name              | Type   | Default   | Description                                                                                     |
+|-------------------|--------|-----------|-------------------------------------------------------------------------------------------------|
+| id                | string | ''        | Wrapper ID.                                                                                     |
+| class             | string | ''        | Class for wrapper.                                                                              |
+| attributes        | array  | []        | Associative array of custom attributes.                                                         |
+| select_id         | string | $name     | Select ID.                                                                                      |
+| select_class      | string | ''        | Select class.                                                                                   |
+| select_attributes | array  | []        | Associative array of custom attributes for the select.                                          |
+| placeholder       | string | ''        | First option that cannot be selected, e.g. "Choose an item".                                    |
+| size              | string | 'default' | Select size. Possible values: `default`, `sm`, `lg`.                                            |
+| state             | string | ''        | Validation state. Possible values: `success`, `error`.                                          |
+| feedback_text     | string | ''        | Text for the validation state. Validate the value in your code, then set `state` and this text. |
+| required          | bool   | false     | Make the field required.                                                                        |
+| disabled          | bool   | false     | Make the field disabled.                                                                        |
+| help_text         | string | ''        | Help text below the field.                                                                      |
+| multiple          | bool   | false     | Allow selecting multiple options. `[]` is appended to the name.                                 |
 
 ## Basic Usage
 
@@ -77,7 +77,7 @@ echo select('select-default', 'Default', '', [
     'item1',
     'item2',
     'item3',
-],);
+]);
 
 echo select('select-large', 'Large', '', [
     'item1',
@@ -197,12 +197,12 @@ echo select('select-feedback-help', 'Select with feedback and help text', '', [
 ```html
 <div class="mb-1">
     <label for="select-error-feedback" class="form-label">Error select with text</label>
-    <select id="select-error-feedback" name="select-error-feedback" class="form-select is-valid" aria-label="Error select with text">
+    <select id="select-error-feedback" name="select-error-feedback" class="form-select is-invalid" aria-label="Error select with text">
         <option value="0">item1</option>
         <option value="1">item2</option>
         <option value="2">item3</option>
     </select>
-    <div class="valid-feedback">Please select item</div>
+    <div class="invalid-feedback">Please select item</div>
 </div>
 
 <div class="mb-1">

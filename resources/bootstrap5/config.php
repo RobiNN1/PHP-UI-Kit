@@ -13,14 +13,14 @@ declare(strict_types=1);
 return [
     'files'        => [
         'css' => [
-            'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css',
+            'https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css',
         ],
         'js'  => [
-            'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js',
+            'https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js',
         ],
     ],
     'grid_func'    => static function (array $col_sizes): string {
-        $sizes = ['xs', 'sm', 'md', 'lg'];
+        $sizes = ['', '-sm', '-md', '-lg']; // The smallest size has no infix
         $columns = [];
 
         foreach ($col_sizes as $index => $value) {
@@ -40,7 +40,7 @@ return [
         }
 
         return implode(' ', array_map(static function ($size, $column): string {
-            return 'col-'.$size.'-'.$column;
+            return 'col'.$size.'-'.$column;
         }, array_keys($columns), array_values($columns)));
     },
     'input'        => [

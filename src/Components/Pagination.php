@@ -68,7 +68,7 @@ class Pagination extends Component {
             $title = $next ?: $item;
 
             $items[$key] = [
-                'link'     => sprintf($options['link'], $item),
+                'link'     => strtr($options['link'], ['%s' => $item, '%%' => '%']),
                 'title'    => $prev ?: $title,
                 'current'  => $key !== 'prev' && $key !== 'next' && $item === $options['current'],
                 'disabled' => $item === $options['disabled'] || $disabled_prev || $disabled_next,

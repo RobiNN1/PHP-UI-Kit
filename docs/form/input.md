@@ -1,11 +1,11 @@
 # input()
 
-Show input field with a variety of addons.
+Show an input field with optional addons.
 
 ---
 
 ```php {.function-name}
-input( string $name [, string $label = '', mixed $value = '', array $options = [] ] ) : string
+input( string $name [, string $label = '', string|int $value = '', array $options = [] ] ) : Component
 ```
 
 ## Parameters
@@ -20,27 +20,27 @@ $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name             | Type   | Default   | Description                                                                            |
-|------------------|--------|-----------|----------------------------------------------------------------------------------------|
-| id               | string | ''        | Wrapper ID.                                                                            |
-| class            | string | ''        | Class for wrapper.                                                                     |
-| attributes       | array  | []        | Array of custom attributes.                                                            |
-| input_id         | string | $name     | Input ID.                                                                              |
-| input_class      | string | ''        | Input class.                                                                           |
-| input_attributes | array  | []        | Array of custom attributes for input.                                                  |
-| placeholder      | string | ''        | Placeholder.                                                                           |
-| type             | string | 'text'    | Input type.                                                                            |
-| size             | string | 'default' | Input size. Possible value: default/sm/lg                                              |
-| state            | string | ''        | Validation state. Possible value: success/error                                        |
-| feedback_text    | string | ''        | Custom feedback text. Do validation in your code and then set state and feedback text. |
-| required         | bool   | false     | Required.                                                                              |
-| disabled         | bool   | false     | Disabled.                                                                              |
-| readonly         | bool   | false     | Readonly.                                                                              |
-| help_text        | string | ''        | Custom help text.                                                                      |
-| left_addon       | string | ''        | Left addon.                                                                            |
-| right_addon      | string | ''        | Right addon.                                                                           |
-| left_custom      | string | ''        | Left custom addon.                                                                     |
-| right_custom     | string | ''        | Right custom addon.                                                                    |
+| Name             | Type   | Default   | Description                                                                                                                                                     |
+|------------------|--------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| id               | string | ''        | Wrapper ID.                                                                                                                                                     |
+| class            | string | ''        | Class for wrapper.                                                                                                                                              |
+| attributes       | array  | []        | Associative array of custom attributes.                                                                                                                         |
+| input_id         | string | $name     | Input ID.                                                                                                                                                       |
+| input_class      | string | ''        | Input class.                                                                                                                                                    |
+| input_attributes | array  | []        | Associative array of custom attributes for the input.                                                                                                           |
+| placeholder      | string | ''        | Text shown when the field is empty.                                                                                                                             |
+| type             | string | 'text'    | Input type, e.g. `email`, `password`, `number`, `date`, `file`. Unsupported types fall back to `text`, for checkboxes and radios use [checkbox()](checkbox.md). |
+| size             | string | 'default' | Input size. Possible values: `default`, `sm`, `lg`.                                                                                                             |
+| state            | string | ''        | Validation state. Possible values: `success`, `error`.                                                                                                          |
+| feedback_text    | string | ''        | Text for the validation state. Validate the value in your code, then set `state` and this text.                                                                 |
+| required         | bool   | false     | Make the field required.                                                                                                                                        |
+| disabled         | bool   | false     | Make the field disabled.                                                                                                                                        |
+| readonly         | bool   | false     | Make the field read-only.                                                                                                                                       |
+| help_text        | string | ''        | Help text below the field.                                                                                                                                      |
+| left_addon       | string | ''        | Text before the input.                                                                                                                                          |
+| right_addon      | string | ''        | Text after the input.                                                                                                                                           |
+| left_custom      | string | ''        | HTML before the input.                                                                                                                                          |
+| right_custom     | string | ''        | HTML after the input.                                                                                                                                           |
 
 ## Basic Usage
 
@@ -147,18 +147,21 @@ echo input('input-feedback-help', 'Input with feedback and help text', '', [
 <div class="mb-1">
     <label for="input-help" class="form-label">Input with help text</label>
     <input value="" type="text" id="input-help" name="input-help" class="form-control" aria-label="Input with help text">
-    <div class="form-text">Text must be 10–100 characters long</div>
+    <div class="form-text">Text must be 10-100 characters long</div>
 </div>
 
 <div class="mb-1">
     <label for="input-feedback-help" class="form-label">Input with feedback and help text</label>
     <input value="" type="text" id="input-feedback-help" name="input-feedback-help" class="form-control is-valid" aria-label="Input with feedback and help text">
     <div class="valid-feedback">Please enter text</div>
-    <div class="form-text">Text must be 10–100 characters long</div>
+    <div class="form-text">Text must be 10-100 characters long</div>
 </div>
 ```
 
 ## Addons
+
+`left_addon` and `right_addon` wrap the content in a styled box, use them for text and icons.
+`left_custom` and `right_custom` are rendered as they are, use them for buttons and other components.
 
 ```php
 echo input('username', 'Username', '', [

@@ -4,6 +4,10 @@ Installation and usage guide.
 
 ---
 
+## Requirements
+
+- PHP 8.5 or higher
+
 ## Getting Started
 
 Install the package by running
@@ -12,33 +16,19 @@ Install the package by running
 composer require robinn/uikit
 ```
 
+Composer also loads the helper functions, so you can use them right after including `vendor/autoload.php`.
+
 ## Usage
 
-Initialize UI Kit and then call methods or simply use `get_ui()` helper function.
+Components can be called in several ways. All of them have the same parameters and output, so it's up to you which one you choose.
 
-Components can be loaded in several ways. It's up to you what you choose.
+#### Helper functions
 
-```php
-use RobiNN\UiKit\UiKit;
-
-$uikit = new UiKit();
-
-ob_start();
-
-// ...
-
-$uikit->layout(ob_get_clean());
-```
-
-> `$uikit->` can be replaced by `get_ui()->` function, or simply use for everything helper functions.
->
-> Note: when using `get_ui()` and you want custom config, you have to redeclare this function.
-
-#### Echo
-
-Print everything with echo.
+Every component has a helper function.
 
 ```php
+require_once __DIR__.'/vendor/autoload.php';
+
 ob_start();
 
 echo 'HTML code';
@@ -49,9 +39,31 @@ echo layout(ob_get_clean(), [
 ]);
 ```
 
+#### UI Kit object
+
+Components are also available as methods of the [`UiKit`](core/ui-kit.md) object.
+
+```php
+use RobiNN\UiKit\UiKit;
+
+$uikit = new UiKit();
+
+ob_start();
+
+echo 'HTML code';
+echo $uikit->alert('Default');
+
+echo $uikit->layout(ob_get_clean(), [
+    'title' => 'Site title',
+]);
+```
+
+> Helper functions use their own object, which is returned by the `get_ui()` function.
+> If you use both ways in one project, use `get_ui()` instead of `new UiKit()`, so that they share the same config.
+
 #### In template
 
-It is also possible to call components in a template.
+In [Twig](https://twig.symfony.com) templates, components are available as functions.
 
 ```php
 $html = get_ui()
@@ -70,25 +82,39 @@ HTML code
 {{ alert('Default') }}
 ```
 
+> [`layout()`](layout/layout.md) is optional,
+> components can be used in any project that loads a compatible CSS framework.
+
 ## Config
 
-If you use components with helper functions, the simplest way to change config is to override `get_ui()` function.
+All options can be found [here](core/config.md).
 
-Place this function after class autoload.
+Pass them to the constructor if you create the object yourself.
+
+```php
+$uikit = new RobiNN\UiKit\UiKit([
+    'cache' => __DIR__.'/cache',
+]);
+```
+
+If you use helper functions, pass them to `getInstance()` before you call the first helper.
+The config is used only when the instance is created, so it is ignored in later calls.
+
+```php
+require_once __DIR__.'/vendor/autoload.php';
+
+RobiNN\UiKit\UiKit::getInstance([
+    'cache' => __DIR__.'/cache',
+]);
+```
+
+Another way is to define your own `get_ui()` function.
+If it is in a separate file, include that file **before** `vendor/autoload.php`, otherwise PHP fails with the `Cannot redeclare function get_ui()` error.
 
 ```php
 function get_ui(): RobiNN\UiKit\UiKit {
     return RobiNN\UiKit\UiKit::getInstance([
-        'cache'  => __DIR__.'/cache',
+        'cache' => __DIR__.'/cache',
     ]);
 }
 ```
-
-All options can be found [here](core/config.md).
-
-> [`layout()`](layout/layout.md) is not required and
-> components can be used in any project that uses a compatible CSS framework.
-
-## Requirements
-
-- PHP 8.2 or higher

@@ -52,6 +52,10 @@ class Textarea extends Component {
             $this->options['textarea_attributes']['name'] = $name;
         }
 
+        if ($this->options['placeholder'] !== '') {
+            $this->options['textarea_attributes']['placeholder'] = $this->options['placeholder'];
+        }
+
         if ($this->options['required']) {
             $this->options['textarea_attributes']['required'] = null;
         }

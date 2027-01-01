@@ -5,25 +5,25 @@ Show extra information like counts or labels.
 ---
 
 ```php {.function-name}
-badge( string $text [, string $color = 'default', array $options = [] ] ) : string
+badge( string $text [, string $color = 'default', array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
 $text (string) (Required) Badge text.
 
-$color (string) (Optional) Badge color. Possible value: default|primary|success|warning|error|info
+$color (string) (Optional) Badge color. Possible values: `default`, `primary`, `success`, `warning`, `error`, `info`.
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name       | Type   | Default | Description                 |
-|------------|--------|---------|-----------------------------|
-| id         | string | ''      | Badge ID.                   |
-| class      | string | ''      | Badge class.                |
-| attributes | array  | []      | Array of custom attributes. |
-| rounded    | bool   | false   | Rounded badge.              |
+| Name       | Type   | Default | Description                             |
+|------------|--------|---------|-----------------------------------------|
+| id         | string | ''      | Badge ID.                               |
+| class      | string | ''      | Badge class.                            |
+| attributes | array  | []      | Associative array of custom attributes. |
+| rounded    | bool   | false   | Use rounded corners.                    |
 
 ## Basic Usage
 
@@ -66,7 +66,7 @@ echo badge('Info', 'info');
 
 ## Rounded
 
-To make the badges more rounded, set `rounded` to true.
+Set `rounded` to true to get a badge with rounded corners.
 
 ```php
 echo badge('Rounded', 'default', [

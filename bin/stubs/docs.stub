@@ -1,24 +1,23 @@
 # {{name}}()
 
-Render {{title}}.
+Show {{title}}.
 
 ---
 
 ```php {.function-name}
-{{name}}( [ array $options ] ) : string
+{{name}}( [ array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
-$options (array) (Optional) Additional options. Default value: []
+$options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name       | Type   | Default | Description                 |
-|------------|--------|---------|-----------------------------|
-| id         | string | ''      | Wrapper ID.                 |
-| class      | string | ''      | Class for wrapper.          |
-| attributes | array  | []      | Array of custom attributes. |
+| Name       | Type   | Default | Description                             |
+|------------|--------|---------|-----------------------------------------|
+| class      | string | ''      | Class for wrapper.                      |
+| attributes | array  | []      | Associative array of custom attributes. |
 
 ## Basic Usage
 

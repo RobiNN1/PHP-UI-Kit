@@ -1,37 +1,37 @@
 # tabs()
 
-Create content that can be hidden and activated onclick.
+Split content into tabs, only one of them is visible at a time.
 
 ---
 
 ```php {.function-name}
-tabs( string $id, array $items [, array $options = [] ] ) : string
+tabs( string $id, array $items [, array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
-$id (string) (Required) The ID of Tabs.
+$id (string) (Required) Tabs ID. It must be unique on the page.
 
-$items (array) (Required) Multidimensional array.
+$items (array) (Required) Array of tabs, each tab is an array with options.
 
-Options for each item:
+Options for each tab:
 
-| Name    | Type   | Default | Description                           |
-|---------|--------|---------|---------------------------------------|
-| title   | string | ''      | Tab title (in navigation). (Required) |
-| content | string | ''      | Tab content. (Required)               |
-| active  | bool   | false   | To set witch tab will be active.      |
+| Name    | Type   | Default | Description                                                                    |
+|---------|--------|---------|--------------------------------------------------------------------------------|
+| title   | string | ''      | Tab title in the navigation. Required.                                         |
+| content | string | ''      | Tab content. Required.                                                         |
+| active  | bool   | false   | Open this tab by default. If it is not set for any tab, the first one is open. |
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name           | Type   | Default | Description                 |
-|----------------|--------|---------|-----------------------------|
-| class          | string | ''      | Class for wrapper.          |
-| attributes     | array  | []      | Array of custom attributes. |
-| nav_item_class | string | ''      | Class for nav item.         |
-| tab_item_class | string | ''      | Class for tab item.         |
+| Name           | Type   | Default | Description                                                |
+|----------------|--------|---------|------------------------------------------------------------|
+| class          | string | ''      | Class for the navigation.                                  |
+| attributes     | array  | []      | Associative array of custom attributes for the navigation. |
+| nav_item_class | string | ''      | Class for every navigation item.                           |
+| tab_item_class | string | ''      | Class for the content of every tab.                        |
 
 ## Basic Usage
 

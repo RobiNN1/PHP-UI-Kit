@@ -42,7 +42,7 @@ class Config {
 
         foreach ($frameworks as $framework) {
             if (is_file($resources.'/'.$framework.'/config.php')) {
-                $this->framework_paths[(string) $framework] = $resources.'/'.$framework;
+                $this->framework_paths[(string) $framework] ??= $resources.'/'.$framework;
             }
         }
     }
@@ -103,7 +103,7 @@ class Config {
     }
 
     /**
-     * Get a path of the currently loaded framework.
+     * Get the path to the framework.
      *
      * @param string $framework Framework name.
      */

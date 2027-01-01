@@ -1,42 +1,46 @@
 # menu()
 
-Show a navigational bar at the top side of your website.
+Show a navigation bar, usually at the top of the website.
 
 ---
 
 ```php {.function-name}
-menu( string $id, array $items [, array $options = [] ] ) : string
+menu( string $id, array $items [, array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
-$id (string) (Required) The ID of Menu.
+$id (string) (Required) Menu ID. It must be unique on the page.
 
-$items (array) (Required) Multidimensional array.
+$items (array) (Required) Array of items, each item is an array with options.
 
 Options for each item:
 
-| Name       | Type   | Default | Description                                                                  |
-|------------|--------|---------|------------------------------------------------------------------------------|
-| title      | string | ''      | Item title                                                                   |
-| link       | string | ''      | Item link.                                                                   |
-| class      | string | ''      | Item class.                                                                  |
-| new_window | bool   | false   | Open in new window.                                                          |
-| active     | bool   | false   | Active state.                                                                |
-| custom     | string | ''      | Custom HTML in item. If this option is specified, other options are ignored. |
+| Name       | Type   | Default | Description                                               |
+|------------|--------|---------|-----------------------------------------------------------|
+| title      | string | ''      | Item title.                                               |
+| link       | string | ''      | Item link.                                                |
+| class      | string | ''      | Item class.                                               |
+| new_window | bool   | false   | Open the link in a new window.                            |
+| active     | bool   | false   | Mark the item as active.                                  |
+| custom     | string | ''      | Custom HTML. If it is set, the other options are ignored. |
+
+> To add a dropdown, put its items directly into the item next to `title`, see the example below.
+> They support the same options as [dropdown items](dropdown.md).
+>
+> Items under the `right` key are aligned to the right side.
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name       | Type   | Default                        | Description                 |
-|------------|--------|--------------------------------|-----------------------------|
-| id         | string | ''                             | Wrapper ID.                 |
-| class      | string | ''                             | Class for wrapper.          |
-| attributes | array  | []                             | Array of custom attributes. |
-| item_class | string | ''                             | Class for item.             |
-| dark       | bool   | false                          | Dark menu.                  |
-| brand      | array  | ['title' => '', 'link' => '#'] | Site name.                  |
+| Name       | Type   | Default                        | Description                                                 |
+|------------|--------|--------------------------------|-------------------------------------------------------------|
+| class      | string | ''                             | Class for wrapper.                                          |
+| attributes | array  | []                             | Associative array of custom attributes.                     |
+| item_class | string | ''                             | Class for item.                                             |
+| dark       | bool   | false                          | Use the dark version.                                       |
+| brand      | array  | ['title' => '', 'link' => '#'] | Site name and its link. It is shown only if `title` is set. |
 
 ## Basic Usage
 
@@ -44,9 +48,9 @@ $options (array) (Optional) Additional options.
 echo menu('example', [
     ['title' => 'Link 1', 'link' => 'link1.php'],
     ['custom' => button('Button')], // Any HTML
-    // Dropdown, you can use all dropdown options (e.g. divider) as well
+    // Dropdown, its items can use everything that dropdown() supports (e.g. divider)
     [
-        'title' => 'Dropdown', // Title is required for dropdown button
+        'title' => 'Dropdown', // Required, title of the dropdown button
         ['title' => 'Sub Link 1', 'link' => 'sub_link1.php'],
         ['title' => 'Sub Link 2', 'link' => 'sub_link2.php'],
     ],
@@ -71,7 +75,7 @@ echo menu('example', [
                 <li class="nav-item"><a class="nav-link" href="link1.php">Link 1</a></li>
                 <li class="nav-item"><button type="button" class="btn btn-secondary">Button</button></li>
                 <li class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Dropdown</a> 
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Dropdown</a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="sub_link1.php">Sub Link 1</a></li>
                         <li><a class="dropdown-item" href="sub_link2.php">Sub Link 2</a></li>
@@ -119,7 +123,7 @@ echo menu('example-dark', [
             </ul>
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Dropdown</a>
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Dropdown</a>
                     <ul class="dropdown-menu" data-bs-theme="dark">
                         <li><a class="dropdown-item" href="sub_link1.php">Sub Link 1</a></li>
                         <li><a class="dropdown-item" href="sub_link2.php">Sub Link 2</a></li>
@@ -136,12 +140,12 @@ echo menu('example-dark', [
 
 ```php
 echo menu('example-brand', [
-    ['title' => 'Item 1', 'link' => 'link1.php'],
-    ['title' => 'Item 1', 'link' => 'link1.php'],
+    ['title' => 'Link 1', 'link' => 'link1.php'],
+    ['title' => 'Link 2', 'link' => 'link2.php'],
 ], [
     'brand' => [
         'title' => 'Brand title',
-        'link' => 'link..'
+        'link'  => 'index.php',
     ],
 ]);
 ```
@@ -151,14 +155,14 @@ echo menu('example-brand', [
 ```html
 <nav class="navbar navbar-expand-lg bg-light">
     <div class="container-fluid">
-        <a class="navbar-brand" href="link..">Brand title</a>
+        <a class="navbar-brand" href="index.php">Brand title</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-example-brand">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbar-example-brand">
             <ul class="navbar-nav me-auto">
-                <li class="nav-item"><a class="nav-link" href="link1.php">Item 1</a></li>
-                <li class="nav-item"><a class="nav-link" href="link1.php">Item 1</a></li>
+                <li class="nav-item"><a class="nav-link" href="link1.php">Link 1</a></li>
+                <li class="nav-item"><a class="nav-link" href="link2.php">Link 2</a></li>
             </ul>
         </div>
     </div>

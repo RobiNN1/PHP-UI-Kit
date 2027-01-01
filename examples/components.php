@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-echo '<h1 class="h1" id="components">Components</h2>';
+echo '<h1 class="h1" id="components">Components</h1>';
 
 echo '<h2 class="h2" id="accordion">Accordion</h2>';
 echo accordion('example', [

@@ -5,33 +5,33 @@ Display a series of items inside a single element.
 ---
 
 ```php {.function-name}
-list_group( array $items [, array $options = [] ] ) : string
+list_group( array $items [, array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
-$items (array) (Required) Array of items or multidimensional array.
+$items (array) (Required) Array of items. An item is either a string, or an array with options if it should be a link.
 
-Options for each item (links only):
+Options for links:
 
-| Name       | Type   | Default | Description         |
-|------------|--------|---------|---------------------|
-| title      | string | ''      | Item title          |
-| link       | string | ''      | Item link.          |
-| class      | string | ''      | Item class.         |
-| new_window | bool   | false   | Open in new window. |
-| active     | bool   | false   | Active state.       |
+| Name       | Type   | Default | Description                    |
+|------------|--------|---------|--------------------------------|
+| title      | string | ''      | Item title.                    |
+| link       | string | ''      | Item link. Required.           |
+| class      | string | ''      | Item class.                    |
+| new_window | bool   | false   | Open the link in a new window. |
+| active     | bool   | false   | Mark the item as active.       |
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name       | Type   | Default | Description                 |
-|------------|--------|---------|-----------------------------|
-| id         | string | ''      | Wrapper ID.                 |
-| class      | string | ''      | Class for wrapper.          |
-| attributes | array  | []      | Array of custom attributes. |
-| item_class | string | ''      | Class for item.             |
+| Name       | Type   | Default | Description                             |
+|------------|--------|---------|-----------------------------------------|
+| id         | string | ''      | Wrapper ID.                             |
+| class      | string | ''      | Class for wrapper.                      |
+| attributes | array  | []      | Associative array of custom attributes. |
+| item_class | string | ''      | Class for item.                         |
 
 ## Basic Usage
 
@@ -57,9 +57,9 @@ echo list_group([
 
 ```php
 echo list_group([
-    ['title' => 'Link1', 'link' => 'link1.php'],
-    ['title' => 'Link2', 'link' => 'link2.php', 'active' => true],
-    ['title' => 'Link3', 'link' => 'link3.php'],
+    ['title' => 'Link 1', 'link' => 'link1.php'],
+    ['title' => 'Link 2', 'link' => 'link2.php', 'active' => true],
+    ['title' => 'Link 3', 'link' => 'link3.php'],
 ]);
 
 echo list_group([
@@ -73,9 +73,9 @@ echo list_group([
 
 ```html
 <div class="list-group">
-    <a class="list-group-item list-group-item-action" href="link1.php">Link1</a>
-    <a class="list-group-item list-group-item-action active" href="link2.php">Link2</a>
-    <a class="list-group-item list-group-item-action" href="link3.php">Link3</a>
+    <a class="list-group-item list-group-item-action" href="link1.php">Link 1</a>
+    <a class="list-group-item list-group-item-action active" href="link2.php">Link 2</a>
+    <a class="list-group-item list-group-item-action" href="link3.php">Link 3</a>
 </div>
 
 <div class="list-group">

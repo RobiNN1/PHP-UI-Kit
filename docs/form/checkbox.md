@@ -1,11 +1,11 @@
 # checkbox()
 
-Render checkbox field.
+Show a checkbox or a radio button.
 
 ---
 
 ```php {.function-name}
-checkbox( string $name [, string $label = '', mixed $value = 0, array $options = [] ] ) : string
+checkbox( string $name [, string $label = '', string|int $value = 0, array $options = [] ] ) : Component
 ```
 
 ## Parameters
@@ -14,26 +14,29 @@ $name (string) (Required) Checkbox name.
 
 $label (string) (Optional) Checkbox label.
 
-$value (string|int) (Optional) Checkbox value.
+$value (string|int) (Optional) Value of the checkbox, the checkbox is checked if the value is greater than 0. With `items`, it is the value of the checked item.
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name                | Type   | Default | Description                                                                            |
-|---------------------|--------|---------|----------------------------------------------------------------------------------------|
-| id                  | string | ''      | Wrapper ID.                                                                            |
-| class               | string | ''      | Class for wrapper.                                                                     |
-| attributes          | array  | []      | Array of custom attributes.                                                            |
-| items               | array  | []      | Multiple checkbox items - associative array.                                           |
-| checkbox_id         | string | $name   | Checkbox ID.                                                                           |
-| checkbox_attributes | array  | []      | Array of custom attributes for checkbox.                                               |
-| radio               | bool   | false   | Change to radio checkbox.                                                              |
-| state               | string | ''      | Validation state. Possible value: success/error                                        |
-| feedback_text       | string | ''      | Custom feedback text. Do validation in your code and then set state and feedback text. |
-| required            | bool   | false   | Required.                                                                              |
-| disabled            | bool   | false   | Disabled.                                                                              |
-| help_text           | string | ''      | Custom help text.                                                                      |
+| Name                | Type   | Default | Description                                                                                     |
+|---------------------|--------|---------|-------------------------------------------------------------------------------------------------|
+| id                  | string | ''      | Wrapper ID.                                                                                     |
+| class               | string | ''      | Class for wrapper.                                                                              |
+| attributes          | array  | []      | Associative array of custom attributes.                                                         |
+| items               | array  | []      | Associative array `value => label` for multiple checkboxes.                                     |
+| checkbox_id         | string | $name   | Checkbox ID. With `items`, the value of the item is appended.                                   |
+| checkbox_attributes | array  | []      | Associative array of custom attributes for the checkbox.                                        |
+| radio               | bool   | false   | Render radio buttons instead of checkboxes.                                                     |
+| state               | string | ''      | Validation state. Possible values: `success`, `error`.                                          |
+| feedback_text       | string | ''      | Text for the validation state. Validate the value in your code, then set `state` and this text. |
+| required            | bool   | false   | Make the field required.                                                                        |
+| disabled            | bool   | false   | Make the field disabled.                                                                        |
+| help_text           | string | ''      | Help text below the field.                                                                      |
+
+> The value is sent only if the checkbox is checked, and it is `0` by default.
+> Use `isset($_POST['name'])` to find out whether it was checked.
 
 ## Basic Usage
 
@@ -65,6 +68,8 @@ echo checkbox('example-radio', 'Example radio', 0, [
 
 ## Multiple checkboxes
 
+Use `items` to render a group. `[]` is appended to the name of checkboxes, so that all checked values are sent.
+
 ```php
 echo checkbox('example-multiple', 'Example checkboxes', '', [
     'items' => [
@@ -74,11 +79,11 @@ echo checkbox('example-multiple', 'Example checkboxes', '', [
     ],
 ]);
 
-echo checkbox('example-radio-multiple', 'Example radio checkboxes', '', [
+echo checkbox('example-radio-multiple', 'Example radio buttons', '', [
     'items' => [
-        0 => 'Radio checkbox 1',
-        1 => 'Radio checkbox 2',
-        2 => 'Radio checkbox 3',
+        0 => 'Radio button 1',
+        1 => 'Radio button 2',
+        2 => 'Radio button 3',
     ],
     'radio' => true,
 ]);
@@ -104,18 +109,18 @@ echo checkbox('example-radio-multiple', 'Example radio checkboxes', '', [
 </div>
 
 <div class="mb-1">
-    <span>Example radio checkboxes</span>
+    <span>Example radio buttons</span>
     <div class="form-check">
         <input value="0" type="radio" id="example-radio-multiple0" name="example-radio-multiple" class="form-check-input">
-        <label for="example-radio-multiple0" class="form-check-label">Radio checkbox 1</label>
+        <label for="example-radio-multiple0" class="form-check-label">Radio button 1</label>
     </div>
     <div class="form-check">
         <input value="1" type="radio" id="example-radio-multiple1" name="example-radio-multiple" class="form-check-input">
-        <label for="example-radio-multiple1" class="form-check-label">Radio checkbox 2</label>
+        <label for="example-radio-multiple1" class="form-check-label">Radio button 2</label>
     </div>
     <div class="form-check">
         <input value="2" type="radio" id="example-radio-multiple2" name="example-radio-multiple" class="form-check-input">
-        <label for="example-radio-multiple2" class="form-check-label">Radio checkbox 3</label>
+        <label for="example-radio-multiple2" class="form-check-label">Radio button 3</label>
     </div>
 </div>
 ```

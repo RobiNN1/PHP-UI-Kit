@@ -15,9 +15,9 @@ final class GridBootstrap5Test extends GridTestCase {
         parent::setUp();
         $this->uikit->config->setFramework('bootstrap5');
 
-        $this->expected_open_tpl = '<div class="col-xs-12">';
+        $this->expected_open_tpl = '<div class="col-12">';
         $this->expected_close_tpl = '</div>';
-        $this->expected_100_50_tpl = '<div class="col-xs-12 col-sm-6">';
+        $this->expected_100_50_tpl = '<div class="col-12 col-sm-6">';
         $this->fw_option_tpl = ['bootstrap5' => 'col-6'];
         $this->expected_fw_tpl = '<div class="col-6">';
         $this->expected_auto_tpl = '<div class="col">';

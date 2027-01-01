@@ -6,8 +6,8 @@
 
 declare(strict_types=1);
 
-namespace RobiNN\UiKit\Components{{namespace}}
-
+namespace RobiNN\UiKit\Components{{namespace}};
+{{use}}
 class {{class_name}} extends Component {
     protected string $component = '{{name}}';
 
@@ -23,12 +23,10 @@ class {{class_name}} extends Component {
      * Render {{title}}.
      *
      * @param array<string, mixed> $options Additional options.
-     *
-     * @return Component
      */
     public function render(array $options = []): Component {
         $this->options($options);
 
-        $this->setTplData([]);
+        return $this->setTplData([]);
     }
 }

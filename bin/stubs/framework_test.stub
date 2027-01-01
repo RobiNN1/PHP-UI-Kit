@@ -6,11 +6,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Frameworks\{{fw_name}}{{namespace}};
+namespace RobiNN\UiKit\Tests\Frameworks\{{fw_name}}{{namespace}};
 
-use Tests\Components{{namespace}}\{{class_name}}Test;
+use RobiNN\UiKit\Tests\Components{{namespace}}\{{class_name}}TestCase;
 
-final class {{class_name}}{{fw_name}}Test extends {{class_name}}Test {
+final class {{class_name}}{{fw_name}}Test extends {{class_name}}TestCase {
     protected function setUp(): void {
         parent::setUp();
         $this->uikit->config->setFramework('{{framework}}');

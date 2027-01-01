@@ -1,48 +1,53 @@
 # grid()
 
-Use grid to build layouts of all shapes.
+Column of a row, use it to build layouts of all shapes.
 
 ---
 
 ```php {.function-name}
-grid_open( [ array $col_sizes = [100], array $options = [] ] ) : string
+grid_open( [ array $col_sizes = [100], array $options = [] ] ) : Component
+grid_close() : string
 ```
 
 ## Parameters
 
-$col_sizes (array) (Optional) Column sizes.
+$col_sizes (array) (Optional) Column widths in percent, see [column sizes](#column-sizes).
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name       | Type   | Default | Description                                      |
-|------------|--------|---------|--------------------------------------------------|
-| class      | string | ''      | Class for wrapper.                               |
-| attributes | array  | []      | Array of custom attributes.                      |
+| Name       | Type   | Default | Description                             |
+|------------|--------|---------|-----------------------------------------|
+| class      | string | ''      | Class for wrapper.                      |
+| attributes | array  | []      | Associative array of custom attributes. |
 
 ## Basic Usage
 
 ```php
+echo row_open();
 echo grid_open(); // 100% column width
 // ...
 echo grid_close();
+echo row_close();
 ```
 
 HTML output:
 
 ```xhtml
-<div class="col-xs-12">
+<div class="row">
+<div class="col-12">
+</div>
 </div>
 ```
 
 ## Column sizes
 
-Depending on the framework, multiple values can be added.
-However, the recommended maximum is four values.
+Each value is the width for one screen size, from the smallest to the largest.
+In Bootstrap 5 they are `xs` (no infix, e.g. `col-12`), `sm`, `md` and `lg`, other values are ignored.
+Larger screens use the last specified width.
 
-In the example below, the output will be
-100% width on mobile, 50% on a larger screen.
+In the example below, the column has 100% width on mobile and 50% on larger screens.
 
 ```php
 echo grid_open([100, 50]);
@@ -53,15 +58,18 @@ echo grid_close();
 HTML output:
 
 ```xhtml
-<div class="col-xs-12 col-sm-6">
+<div class="col-12 col-sm-6">
 </div>
 ```
 
-It is also possible to specify a value for a specific framework.
-In this case, the first and second values are ignored.
+> Bootstrap has 12 columns, so the percentages are rounded to whole columns.
+
+#### Fractions
+
+Instead of percentages, you can also use fractions. Both can be used together.
 
 ```php
-echo grid_open([100, 50, ['bootstrap5' => 'col-6',],]);
+echo grid_open(['1/1', '1/2']); // is the same as [100, 50]
 // ...
 echo grid_close();
 ```
@@ -69,15 +77,13 @@ echo grid_close();
 HTML output:
 
 ```xhtml
-<div class="col-6">
+<div class="col-12 col-sm-6">
 </div>
 ```
 
-#### The same column width
+#### Equal width
 
-Not recommended for layouts that must support multiple CSS frameworks. Since not every framework has support for this.
-
-However, in case the CSS framework does not support it, fallback values can be set `['auto', 100, '1/2']`.
+Use `auto` to divide the row equally between its columns.
 
 ```php
 echo grid_open(['auto']);
@@ -92,15 +98,15 @@ HTML output:
 </div>
 ```
 
-#### Fractions
+> Not every CSS framework supports this. If your layout has to work with more of them,
+> add fallback values: `['auto', 100, '1/2']`. In Bootstrap 5, they are ignored.
 
-A more convenient way is to use fractions instead of writing percentages directly.
+#### Framework-specific classes
 
-Note: Percentages and fractions can be used together.
-An under-the-hood system converts fractions to percentages.
+It is also possible to set classes directly for a specific framework. In that case, this framework ignores the other values.
 
 ```php
-echo grid_open(['1/1', '1/2']); // is the same as [100, 50]
+echo grid_open([100, 50, ['bootstrap5' => 'col-6']]);
 // ...
 echo grid_close();
 ```
@@ -108,6 +114,6 @@ echo grid_close();
 HTML output:
 
 ```xhtml
-<div class="col-xs-12 col-sm-6">
+<div class="col-6">
 </div>
 ```

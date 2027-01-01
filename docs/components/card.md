@@ -5,7 +5,7 @@ Flexible and extensible content container.
 ---
 
 ```php {.function-name}
-card( [ array $options = [] ] ) : string
+card( [ array $options = [] ] ) : Component
 ```
 
 ## Parameters
@@ -14,18 +14,18 @@ $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name       | Type   | Default | Description                                         |
-|------------|--------|---------|-----------------------------------------------------|
-| id         | string | ''      | Wrapper ID.                                         |
-| class      | string | ''      | Class for wrapper.                                  |
-| attributes | array  | []      | Array of custom attributes.                         |
-| top_img    | array  | []      | Card top image. Must contains `src` and `alt` keys. |
-| header     | string | ''      | Card header.                                        |
-| top        | string | ''      | Card top content.                                   |
-| body       | string | ''      | Card body.                                          |
-| bottom     | string | ''      | Card bottom content.                                |
-| footer     | string | ''      | Card footer.                                        |
-| link       | string | ''      | As link.                                            |
+| Name       | Type   | Default | Description                                                                   |
+|------------|--------|---------|-------------------------------------------------------------------------------|
+| id         | string | ''      | Wrapper ID.                                                                   |
+| class      | string | ''      | Class for wrapper.                                                            |
+| attributes | array  | []      | Associative array of custom attributes.                                       |
+| top_img    | array  | []      | Image at the top. Must contain the `src` and `alt` keys, `class` is optional. |
+| header     | string | ''      | Card header.                                                                  |
+| top        | string | ''      | Content between the header and the body, rendered without a wrapper.          |
+| body       | string | ''      | Card body.                                                                    |
+| bottom     | string | ''      | Content between the body and the footer, rendered without a wrapper.          |
+| footer     | string | ''      | Card footer.                                                                  |
+| link       | string | ''      | URL. Renders the whole card as an `<a>` tag.                                  |
 
 ## Basic Usage
 
@@ -47,7 +47,7 @@ echo card([
 </div>
 ```
 
-## Top Image
+## Top image
 
 ```php
 echo card([
@@ -67,7 +67,7 @@ echo card([
 
 ## Colored
 
-Use the framework's color utilits or add custom class.
+Use the framework's color utilities or add a custom class.
 
 ```php
 echo card([
@@ -86,7 +86,7 @@ echo card([
 </div>
 ```
 
-## As link
+## As a link
 
 ```php
 echo card([

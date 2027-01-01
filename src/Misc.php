@@ -41,14 +41,9 @@ class Misc {
      */
     public static function arraySet(array &$array, string $array_key, mixed $value): array {
         $keys = explode('.', $array_key);
+        $last_key = array_pop($keys);
 
-        foreach ($keys as $i => $key) {
-            if (count($keys) === 1) {
-                break;
-            }
-
-            unset($keys[$i]);
-
+        foreach ($keys as $key) {
             if (!isset($array[$key]) || !is_array($array[$key])) {
                 $array[$key] = [];
             }
@@ -56,7 +51,7 @@ class Misc {
             $array = &$array[$key];
         }
 
-        $array[array_shift($keys)] = $value;
+        $array[$last_key] = $value;
 
         return $array;
     }
@@ -74,18 +69,22 @@ class Misc {
      * Check if the method exists and is public.
      */
     public static function isPublic(object|string $class, string $method): bool {
-        return method_exists($class, $method) && (new ReflectionMethod($class, $method))->isPublic();
+        return method_exists($class, $method) && new ReflectionMethod($class, $method)->isPublic();
     }
 
     /**
      * Convert fractions to percents.
      */
     public static function convertFractions(int|string $value): float|int {
-        if (!is_string($value) && !str_contains((string) $value, '/')) {
+        if (is_int($value)) {
             return $value;
         }
 
-        [$top, $bottom] = explode('/', (string) $value);
+        if (!str_contains($value, '/')) {
+            return (float) $value;
+        }
+
+        [$top, $bottom] = explode('/', $value);
 
         return 100 * (int) $top / (int) $bottom;
     }

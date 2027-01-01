@@ -37,12 +37,17 @@ class AddTo {
     private static array $footer = ['before' => '', 'after' => '', 'end' => '']; // `end` is for internal purposes
 
     /**
+     * @var array<string, true> Everything that has already been added.
+     */
+    private static array $added = [];
+
+    /**
      * Append content to head.
      */
     public static function head(string $tag, string $order = 'after'): void {
         $order = in_array($order, ['before', 'after', 'end'], true) ? $order : 'after';
 
-        if (stripos(self::$head[$order], $tag) === false) {
+        if (self::isNew('head_'.$order, $tag)) {
             self::$head[$order] .= $tag;
         }
     }
@@ -53,7 +58,7 @@ class AddTo {
     public static function footer(string $tag, string $order = 'after'): void {
         $order = in_array($order, ['before', 'after', 'end'], true) ? $order : 'after';
 
-        if (stripos(self::$footer[$order], $tag) === false) {
+        if (self::isNew('footer_'.$order, $tag)) {
             self::$footer[$order] .= $tag;
         }
     }
@@ -62,8 +67,8 @@ class AddTo {
      * Add JS code to the output.
      */
     public static function js(string $code): void {
-        if (stripos(self::$js, $code) === false) {
-            self::$js .= $code;
+        if (self::isNew('js', $code)) {
+            self::$js .= (self::$js !== '' ? "\n" : '').$code; // A new line separates code without a trailing semicolon.
         }
     }
 
@@ -71,7 +76,7 @@ class AddTo {
      * Add CSS code to the output.
      */
     public static function css(string $code): void {
-        if (stripos(self::$css, $code) === false) {
+        if (self::isNew('css', $code)) {
             self::$css .= $code;
         }
     }
@@ -96,5 +101,17 @@ class AddTo {
         }
 
         return self::$footer['before'].self::$footer['after'].self::$footer['end'];
+    }
+
+    private static function isNew(string $place, string $content): bool {
+        $key = $place.':'.$content;
+
+        if (isset(self::$added[$key])) {
+            return false;
+        }
+
+        self::$added[$key] = true;
+
+        return true;
     }
 }

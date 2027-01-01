@@ -5,39 +5,36 @@ Show a group of buttons together in one line.
 ---
 
 ```php {.function-name}
-button_group( array $items [, array $options = [] ] ) : string
+button_group( array $items [, array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
-$items (array) (Required) Associative array or multidimensional array, `button-value => title` or array with options.
+$items (array) (Required) Associative array `button-value => title`, or `button-value => options` if you need to set more than a title.
 
-When is used `button-value => options` method, is possible to set these options:
+Options for each item:
 
-| Name        | Type            | Default   | Description                                                           |
-|-------------|-----------------|-----------|-----------------------------------------------------------------------|
-| title       | string          | ''        | Button title. Required when is used `button-value => options` method. |
-| value       | int/string/null | Array key | Button value, when is set to null attribute will be removed.          |
-| link        | string          | ''        | Link.                                                                 |                                         |
-| type        | string          | 'button'  | Button type. Possible value: button/submit/reset                      |
-| class       | string          | ''        | Button class.                                                         |
-| btn_options | array           | []        | Button options, see [available button options](button.md).            |
-
-> All these options can be set via `btn_options`,
-> but for convenience common options (title, value, link, type and class) cen be set directly.
+| Name        | Type            | Default      | Description                                                          |
+|-------------|-----------------|--------------|----------------------------------------------------------------------|
+| title       | string          | ''           | Button title. Required.                                              |
+| value       | string/int/null | Array key    | Value of the `value` attribute, null omits it.                       |
+| link        | string          | ''           | URL. Renders the button as an `<a>` tag.                             |
+| type        | string          | Group `type` | Button type. Possible values: `button`, `submit`, `reset`.           |
+| class       | string          | ''           | Button class.                                                        |
+| btn_options | array           | []           | Any other button options, see [available button options](button.md). |
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name       | Type   | Default   | Description                                                       |
-|------------|--------|-----------|-------------------------------------------------------------------|
-| id         | string | ''        | Wrapper ID.                                                       |
-| class      | string | ''        | Class for wrapper.                                                |
-| attributes | array  | []        | Array of custom attributes.                                       |
-| size       | string | 'default' | Button group size. Possible value: default/sm/lg                  |
-| type       | string | 'button'  | Default type for all buttons. Possible value: button/submit/reset |
-| item_class | string | ''        | Class for item.                                                   |
+| Name       | Type   | Default   | Description                                                                 |
+|------------|--------|-----------|-----------------------------------------------------------------------------|
+| id         | string | ''        | Wrapper ID.                                                                 |
+| class      | string | ''        | Class for wrapper.                                                          |
+| attributes | array  | []        | Associative array of custom attributes.                                     |
+| size       | string | 'default' | Button group size. Possible values: `default`, `sm`, `lg`.                  |
+| type       | string | 'button'  | Default type for all buttons. Possible values: `button`, `submit`, `reset`. |
+| item_class | string | ''        | Class for every button.                                                     |
 
 ## Basic Usage
 
@@ -57,15 +54,15 @@ echo button_group([
 </div>
 ```
 
-## Misc buttons and values
+## Different types of buttons
 
 ```php
 echo button_group([
     0          => 'First',
     1          => 'Second',
-    'example'  => ['title' => 'Link', 'link' => 'link.php', 'btn_options' => ['color' => 'primary',],],
-    'savedata' => ['title' => 'Submit', 'type' => 'submit', 'btn_options' => ['color' => 'success', 'name' => 'savedata',],],
-    'btn1'     => ['title' => 'No value', 'btn_options' => ['value' => null,],],
+    'example'  => ['title' => 'Link', 'link' => 'link.php', 'btn_options' => ['color' => 'primary']],
+    'savedata' => ['title' => 'Submit', 'type' => 'submit', 'btn_options' => ['color' => 'success', 'name' => 'savedata']],
+    'btn1'     => ['title' => 'No value', 'value' => null],
 ]);
 ```
 

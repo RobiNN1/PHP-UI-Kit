@@ -1,30 +1,30 @@
 # carousel()
 
-A slideshow component to slide through multiple elements.
+A slideshow for cycling through images or any other content.
 
 ---
 
 ```php {.function-name}
-carousel( string $id, array $slides [, array $options = [] ] ) : string
+carousel( string $id, array $slides [, array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
-$id (string) (Required) Carousel ID.
+$id (string) (Required) Carousel ID. It must be unique on the page.
 
-$slides (array) (Required) Array of items.
+$slides (array) (Required) Array of slides, each slide is an HTML string.
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name       | Type   | Default | Description                 |
-|------------|--------|---------|-----------------------------|
-| class      | string | ''      | Class for wrapper.          |
-| attributes | array  | []      | Array of custom attributes. |
-| item_class | string | ''      | Class for item.             |
-| indicators | bool   | true    | Carousel indicators.        |
-| controls   | bool   | true    | Carousel controls buttons.  |
+| Name       | Type   | Default | Description                             |
+|------------|--------|---------|-----------------------------------------|
+| class      | string | ''      | Class for wrapper.                      |
+| attributes | array  | []      | Associative array of custom attributes. |
+| item_class | string | ''      | Class for item.                         |
+| indicators | bool   | true    | Show indicators.                        |
+| controls   | bool   | true    | Show the previous and next buttons.     |
 
 ## Basic Usage
 

@@ -62,8 +62,8 @@ class Layout extends Component {
 
         if (AddTo::$css !== '') {
             $minify_css = static fn (string $css): string => (string) preg_replace(
-                ['/\/\*((?!\*\/).)*\*\//', '/\s{2,}/', '/\s*([:;{}])\s*/', '/;}/'],
-                ['', ' ', '$1', '}'],
+                ['/\/\*.*?\*\//s', '/\s{2,}/', '/\s*([;{}])\s*/', '/:\s+/', '/;}/'],
+                ['', ' ', '$1', ':', '}'],
                 $css
             );
 

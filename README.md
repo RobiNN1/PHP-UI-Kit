@@ -4,15 +4,22 @@ A toolkit for developing universal web interfaces with support for multiple CSS 
 
 ![Visitor Badge](https://visitor-badge.laobi.icu/badge?page_id=RobiNN1.PHP-UI-Kit)
 
+Components are called with the same PHP or Twig code regardless of the CSS framework, only the templates are different.
+Bootstrap 5 is included, other frameworks can be [added](docs/core/config.md#custom-framework).
+
+## Requirements
+
+- PHP >= 8.5
+
 ## Installation
 
-```
+```bash
 composer require robinn/uikit
 ```
 
 ## Basic Usage
 
-Print everything with echo.
+Every component has a helper function that can be printed with echo:
 
 ```php
 ob_start();
@@ -25,7 +32,7 @@ echo layout(ob_get_clean(), [
 ]);
 ```
 
-It is also possible to call components in a template:
+Components can also be called in a Twig template:
 
 ```php
 $html = get_ui()
@@ -44,10 +51,9 @@ HTML code
 {{ alert('Default') }}
 ```
 
-There are multiple syntaxes available. It's up to you which one you choose.
+> [`layout()`](docs/layout/layout.md) is optional, components can be used in any project that loads a compatible CSS framework.
 
-> Note: no need to use `layout()`, you can use your own logic as well.
+## Documentation
 
-## Requirements
-
-- PHP >= 8.2
+The documentation is available at [uikit.kelcak.com](https://uikit.kelcak.com) or in the [docs](docs/README.md) directory.
+More examples are in the [examples](examples) directory.

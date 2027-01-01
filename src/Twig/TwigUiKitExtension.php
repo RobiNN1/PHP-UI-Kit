@@ -29,7 +29,7 @@ class TwigUiKitExtension extends AbstractExtension {
 
         foreach (array_keys($this->uikit->allComponents()) as $name) {
             if (is_callable([$this->uikit, $name])) {
-                $functions[] = new TwigFunction($name, fn (...$arguments) => $this->uikit->$name(...$arguments), $is_safe);
+                $functions[] = new TwigFunction($name, fn (...$arguments) => $this->uikit->{$name}(...$arguments), $is_safe);
             }
         }
 

@@ -30,7 +30,7 @@ class Component implements Stringable {
     protected function getComponentName(): string {
         $component_path = explode('/', $this->component);
 
-        return $component_path[array_key_last($component_path)];
+        return array_last($component_path);
     }
 
     /**
@@ -42,7 +42,7 @@ class Component implements Stringable {
         $array = [];
 
         foreach ($attributes as $attr => $value) {
-            $array[] = $attr.(isset($value) ? '="'.$value.'"' : '');
+            $array[] = $attr.(isset($value) ? '="'.htmlspecialchars((string) $value, ENT_COMPAT | ENT_SUBSTITUTE, double_encode: false).'"' : '');
         }
 
         return implode(' ', $array);
@@ -55,7 +55,7 @@ class Component implements Stringable {
         $opts = $this->uikit->getFrameworkOption($component ?? $this->getComponentName());
         $default = $opts[$option]['default'] ?? '';
 
-        return isset($opts[$option]) && array_key_exists($value, $opts[$option]) ? $opts[$option][$value] : $default;
+        return $opts[$option][$value ?? ''] ?? $default;
     }
 
     /**
@@ -64,9 +64,9 @@ class Component implements Stringable {
      * @param array<string, mixed>           $attributes
      * @param array<int, string>|string|null $framework
      */
-    public function attributes(array $attributes = [], array|string|null $framework = null): Component {
+    public function attributes(array $attributes = [], array|string|null $framework = null): self {
         if ($this->uikit->checkFramework($framework)) {
-            $this->options['attributes'] = array_merge($this->options['attributes'], $attributes);
+            $this->options['attributes'] = array_merge($this->options['attributes'] ?? [], $attributes);
         }
 
         return $this;
@@ -78,7 +78,7 @@ class Component implements Stringable {
      * @param array<string, mixed>           $options
      * @param array<int, string>|string|null $framework
      */
-    public function options(array $options = [], array|string|null $framework = null): Component {
+    public function options(array $options = [], array|string|null $framework = null): self {
         if ($this->uikit->checkFramework($framework)) {
             $this->options = [...$this->options, ...$options];
         }
@@ -107,7 +107,7 @@ class Component implements Stringable {
      *
      * @param array<string, mixed> $data
      */
-    protected function setTplData(array $data = []): Component {
+    protected function setTplData(array $data = []): self {
         $this->tpl_data = $data;
 
         return $this;

@@ -1,30 +1,30 @@
 # progress()
 
-Show the completion of progress.
+Show one or more progress bars.
 
 ---
 
 ```php {.function-name}
-progress( mixed $percent [, array $options = [] ] ) : string
+progress( int|array $percent [, array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
-$percent (int|array) (Required) Percentage, an array or associative array for multiple bars.
+$percent (int|array) (Required) Percentage. For multiple bars, use an array of percentages or an associative array `percentage => title`.
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name        | Type         | Default   | Description                                                                                        |
-|-------------|--------------|-----------|----------------------------------------------------------------------------------------------------|
-| id          | string       | ''        | Wrapper ID.                                                                                        |
-| class       | string       | ''        | Class for wrapper.                                                                                 |
-| attributes  | array        | []        | Array of custom attributes.                                                                        |
-| item_class  | string       | ''        | Class for item.                                                                                    |
-| color       | string/array | 'default' | Progress bar background color. Or array with colors. Possible value: default/success/warning/error |
-| auto_colors | object       | null      | Function that sets the color depending on the width of the bar.                                    |
-| percents    | bool         | true      | Show percent in title.                                                                             |
+| Name        | Type          | Default   | Description                                                                                                  |
+|-------------|---------------|-----------|--------------------------------------------------------------------------------------------------------------|
+| id          | string        | ''        | Wrapper ID.                                                                                                  |
+| class       | string        | ''        | Class for wrapper.                                                                                           |
+| attributes  | array         | []        | Associative array of custom attributes.                                                                      |
+| item_class  | string        | ''        | Class for item.                                                                                              |
+| color       | string/array  | 'default' | Bar color, or an array with a color for each bar. Possible values: `default`, `success`, `warning`, `error`. |
+| auto_colors | callable/null | null      | Function that returns the color for the given percentage. Overrides `color`.                                 |
+| percents    | bool          | true      | Show the percentage in the bar.                                                                              |
 
 ## Basic Usage
 
@@ -42,21 +42,14 @@ echo progress(40);
 
 ## Auto colors and multiple values
 
-```php
-echo progress([20, 75,], [
-    'auto_colors' => static function (int $num): string {
-        $class = 'default';
-        if ($num > 71) {
-            $class = 'success';
-        } elseif ($num > 55) {
-            $class = '';
-        } elseif ($num > 25) {
-            $class = 'warning';
-        } elseif ($num < 25) {
-            $class = 'error';
-        }
+The function gets the percentage of each bar and returns one of the colors.
 
-        return $class;
+```php
+echo progress([20, 75], [
+    'auto_colors' => static fn (int $percent): string => match (true) {
+        $percent > 70 => 'success',
+        $percent > 25 => 'warning',
+        default       => 'error',
     },
 ]);
 ```
@@ -72,10 +65,10 @@ echo progress([20, 75,], [
 
 ## With titles and different colors
 
-In this case, every bar will have a title and different color.
+Use an associative array to set titles and an array of `color` to set a color for each bar.
 
 ```php
-echo progress([15 => 'First', 30 => 'Second', 55 => 'Third',], [
+echo progress([15 => 'First', 30 => 'Second', 55 => 'Third'], [
     'color' => ['error', 'warning', 'success'],
 ]);
 ```

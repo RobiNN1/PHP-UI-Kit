@@ -5,25 +5,25 @@ Contextual feedback messages for typical user actions.
 ---
 
 ```php {.function-name}
-alert( string $text [, string $color = 'default', array $options = [] ] ) : string
+alert( string $text [, string $color = 'default', array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
 $text (string) (Required) Alert text.
 
-$color (string) (Optional) Alert color. Possible value: default|success|warning|error|info
+$color (string) (Optional) Alert color. Possible values: `default`, `success`, `warning`, `error`, `info`.
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name       | Type   | Default | Description                 |
-|------------|--------|---------|-----------------------------|
-| id         | string | ''      | Alert ID.                   |
-| class      | string | ''      | Alert class.                |
-| attributes | array  | []      | Array of custom attributes. |
-| dismiss    | bool   | false   | Make alert dismissable.     |
+| Name       | Type   | Default | Description                             |
+|------------|--------|---------|-----------------------------------------|
+| id         | string | ''      | Alert ID.                               |
+| class      | string | ''      | Alert class.                            |
+| attributes | array  | []      | Associative array of custom attributes. |
+| dismiss    | bool   | false   | Show a close button.                    |
 
 ## Basic Usage
 
@@ -63,7 +63,7 @@ echo alert('Info', 'info');
 
 ## Dismissing
 
-By setting `dismiss` to true user can hide the alert.
+Set `dismiss` to true to let users close the alert.
 
 ```php
 echo alert('Dismissible', 'default', [

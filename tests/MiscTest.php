@@ -51,6 +51,12 @@ final class MiscTest extends TestCase {
         $this->assertEqualsCanonicalizing($expected, $array);
     }
 
+    public function testConvertFractions(): void {
+        $this->assertSame(50, Misc::convertFractions(50));
+        $this->assertEqualsWithDelta(50.0, Misc::convertFractions('50'), PHP_FLOAT_EPSILON);
+        $this->assertSame(25, Misc::convertFractions('1/4'));
+    }
+
     public function testSpaceLeft(): void {
         $this->assertSame(' test', Misc::space('test'));
     }

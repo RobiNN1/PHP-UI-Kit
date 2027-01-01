@@ -6,17 +6,17 @@
 
 declare(strict_types=1);
 
-namespace Tests\Components{{namespace}};
+namespace RobiNN\UiKit\Tests\Components{{namespace}};
 
-use Tests\ComponentTestCase;
+use RobiNN\UiKit\Tests\ComponentTestCase;
 
-abstract class {{class_name}}Test extends ComponentTestCase {
+abstract class {{class_name}}TestCase extends ComponentTestCase {
     protected string $expected_tpl;
 
     public function test{{class_name}}Render(): void {
         $tpl = $this->uikit->{{name}}();
 
-        $this->assertComponentRender($this->expected_tpl, $tpl);
+        $this->assertComponentRender($this->expected_tpl, $tpl->__toString());
     }
 
     public function test{{class_name}}InTwig(): void {

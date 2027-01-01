@@ -1,29 +1,29 @@
 # accordion()
 
-Show hidden information based on the collapse.
+Show a list of items whose content can be expanded and collapsed.
 
 ---
 
 ```php {.function-name}
-accordion( string $id, array $items [, array $options = [] ] ) : string
+accordion( string $id, array $items [, array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
-$id (string) (Required) Accordion ID.
+$id (string) (Required) Accordion ID. It must be unique on the page.
 
-$items (array) (Required) Associative array `nav-title => content`.
+$items (array) (Required) Associative array `item-title => content`.
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name       | Type   | Default | Description                        |
-|------------|--------|---------|------------------------------------|
-| class      | string | ''      | Class for wrapper.                 |
-| attributes | array  | []      | Array of custom attributes.        |
-| item_class | string | ''      | Class for item.                    |
-| first_open | bool   | true    | Set false to close the first item. |
+| Name       | Type   | Default | Description                                                      |
+|------------|--------|---------|------------------------------------------------------------------|
+| class      | string | ''      | Class for wrapper.                                               |
+| attributes | array  | []      | Associative array of custom attributes.                          |
+| item_class | string | ''      | Class for item.                                                  |
+| first_open | bool   | true    | Show the first item open. Set to false to have all items closed. |
 
 ## Basic Usage
 
@@ -48,7 +48,7 @@ echo accordion('example', [
     </div>
     <div class="accordion-item">
         <h2 class="accordion-header" id="heading-example2">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-example2" aria-expanded="true" aria-controls="collapse-example2">Accordion Item #2</button>
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-example2" aria-expanded="false" aria-controls="collapse-example2">Accordion Item #2</button>
         </h2>
         <div id="collapse-example2" class="accordion-collapse collapse" aria-labelledby="heading-example2" data-bs-parent="#accordion-example">
             <div class="accordion-body"><strong>This is the second item's accordion body.</strong></div>

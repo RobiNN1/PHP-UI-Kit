@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace RobiNN\UiKit;
 
 use RobiNN\UiKit\Twig\Twig;
+use RuntimeException;
 
 /**
  * Layout
@@ -53,7 +54,7 @@ use RobiNN\UiKit\Twig\Twig;
  * @method Components\Tabs        tabs(string $id, array $items, array $options = [])
  */
 class UiKit extends Components {
-    final public const VERSION = '1.2.0';
+    final public const string VERSION = '1.3.0';
 
     public Config $config;
 
@@ -69,7 +70,7 @@ class UiKit extends Components {
 
     private readonly Twig $twig;
 
-    private static ?UiKit $instance = null;
+    private static ?self $instance = null;
 
     /**
      * @param Config|array<string, mixed> $config
@@ -84,7 +85,7 @@ class UiKit extends Components {
     /**
      * @param Config|array<string, mixed> $config
      */
-    public static function getInstance(Config|array $config = []): UiKit {
+    public static function getInstance(Config|array $config = []): self {
         if (!self::$instance instanceof self) {
             self::$instance = new self($config);
         }
@@ -106,7 +107,7 @@ class UiKit extends Components {
     }
 
     /**
-     * Set something only for a scpefied framework(s).
+     * Check whether the current framework is one of the specified frameworks.
      *
      * @param array<int, string>|string|null $framework
      */
@@ -127,7 +128,7 @@ class UiKit extends Components {
      *
      * @param array<int, string>|string|null $framework
      */
-    public function setFrameworkOption(string $option, mixed $value, array|string|null $framework = null): UiKit {
+    public function setFrameworkOption(string $option, mixed $value, array|string|null $framework = null): self {
         if ($this->checkFramework($framework)) {
             $this->fw_options[$option] = $value;
         }
@@ -139,6 +140,8 @@ class UiKit extends Components {
      * Render template.
      *
      * @param array<string, mixed> $data
+     *
+     * @throws RuntimeException If the template does not exist or contains an error.
      */
     public function render(string $tpl, array $data = [], bool $string = false): string {
         $this->twig->init($this, $this->config, $this->tpl_paths);
@@ -152,7 +155,7 @@ class UiKit extends Components {
      *
      * https://twig.symfony.com/doc/3.x/api.html#built-in-loaders
      */
-    public function addPath(string $path, string $namespace = '__main__'): UiKit {
+    public function addPath(string $path, string $namespace = '__main__'): self {
         $this->tpl_paths[$namespace] = $path;
 
         return $this;

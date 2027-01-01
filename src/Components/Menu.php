@@ -50,7 +50,7 @@ class Menu extends Component {
      */
     private function dropdown(array $items, bool $dark, string $item_class): string {
         $title = $items['title'];
-        array_shift($items);
+        unset($items['title']);
 
         return $this->uikit->dropdown($title, $items, [
             'dark'    => $dark,

@@ -4,7 +4,8 @@ UI Kit with support for multiple CSS frameworks.
 
 ---
 
+- [Installation](installation.md)
 - [Core](core)
 - [Layout](layout)
-- [Form](form)
 - [Components](components)
+- [Form](form)

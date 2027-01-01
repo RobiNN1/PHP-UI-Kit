@@ -26,7 +26,7 @@ final class AccordionBootstrap5Test extends AccordionTestCase {
     </div>
     <div class="accordion-item">
         <h2 class="accordion-header" id="heading-test2">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-test2" aria-expanded="true" aria-controls="collapse-test2">Title 2</button>
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-test2" aria-expanded="false" aria-controls="collapse-test2">Title 2</button>
         </h2>
         <div id="collapse-test2" class="accordion-collapse collapse" aria-labelledby="heading-test2" data-bs-parent="#accordion-test">
             <div class="accordion-body">Content 2</div>

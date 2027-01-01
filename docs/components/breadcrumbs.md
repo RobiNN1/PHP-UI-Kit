@@ -5,24 +5,24 @@ Show the current page's location in a hierarchical structure.
 ---
 
 ```php {.function-name}
-breadcrumbs( array $links [, array $options = [] ] ) : string
+breadcrumbs( array $links [, array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
-$links (array) (Required) Associative array `link-title => link`.
+$links (array) (Required) Associative array `link-title => link`. The last item is the current page and is shown without a link.
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name       | Type   | Default | Description                 |
-|------------|--------|---------|-----------------------------|
-| id         | string | ''      | Wrapper ID.                 |
-| class      | string | ''      | Class for wrapper.          |
-| attributes | array  | []      | Array of custom attributes. |
-| item_class | string | ''      | Class for item.             |
-| divider    | string | '/'     | Items divider.              |
+| Name       | Type   | Default | Description                             |
+|------------|--------|---------|-----------------------------------------|
+| id         | string | ''      | Wrapper ID.                             |
+| class      | string | ''      | Class for wrapper.                      |
+| attributes | array  | []      | Associative array of custom attributes. |
+| item_class | string | ''      | Class for item.                         |
+| divider    | string | '/'     | Divider between items.                  |
 
 ## Basic Usage
 
@@ -46,7 +46,7 @@ echo breadcrumbs([
 
 ## Dividers
 
-Dividers can be changed by adding `divider`.
+Use `divider` to change the character between items.
 
 ```php
 echo breadcrumbs([

@@ -55,7 +55,7 @@ class Components {
      * @internal
      */
     public function allComponents(): array {
-        static $components = [];
+        $components = [];
 
         foreach ($this->components as $name => $class) {
             if (is_subclass_of($class, Component::class)) {
@@ -72,7 +72,7 @@ class Components {
     }
 
     /**
-     * Get component's object.
+     * Get the class name of the component.
      */
     public function getComponent(string $name): ?string {
         $all_components = $this->allComponents();
@@ -117,8 +117,9 @@ class Components {
      * @param array<int, mixed> $arguments
      */
     public function __call(string $name, array $arguments): Component|string {
-        if (!is_null($this->getComponent($name))) {
-            $component = $this->getComponent($name);
+        $component = $this->getComponent($name);
+
+        if ($component !== null) {
             $class = new $component();
 
             if (property_exists($class, 'uikit')) {
@@ -133,7 +134,7 @@ class Components {
                 $name = 'render';
             }
 
-            return $class->$name(...$arguments); /* @phpstan-ignore-line */
+            return $class->{$name}(...$arguments); /* @phpstan-ignore-line */
         }
 
         return sprintf('Unknown "%s" function. ', $name).$this->addSuggestions($name);

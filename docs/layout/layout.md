@@ -1,27 +1,31 @@
 # layout()
 
-Show site layout.
+Show the whole page, including CSS and JS files.
 
 ---
 
 ```php {.function-name}
-layout( string $body [, array $options = [] ] ) : string
+layout( string $body [, array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
-$body (string) (Required) Site content.
+$body (string) (Required) Content of the `<body>` tag.
 
 $options (array) (Optional) Additional options.
 
 #### Available options
 
-| Name       | Type   | Default  | Description                               |
-|------------|--------|----------|-------------------------------------------|
-| lang       | string | 'en'     | Site lang (used for html lang attribute). |
-| title      | string | 'UI Kit' | Site title.                               |
-| attributes | array  | []       | Array of custom attributes.               |
-| minify_css | bool   | true     | Minify CSS code.                          |
+| Name       | Type   | Default  | Description                                                  |
+|------------|--------|----------|--------------------------------------------------------------|
+| lang       | string | 'en'     | Value of the `lang` attribute.                               |
+| title      | string | 'UI Kit' | Page title.                                                  |
+| attributes | array  | []       | Associative array of custom attributes for the `<body>` tag. |
+| minify_css | bool   | true     | Minify CSS code added by `AddTo::css()`.                     |
+
+> To add your own tags, CSS or JS code to the page, use [AddTo](../core/add-to.md).
+>
+> Call `layout()` after all components, so that everything they add to the page is included.
 
 ## Basic Usage
 

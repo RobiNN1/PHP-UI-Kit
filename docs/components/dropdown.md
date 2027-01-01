@@ -1,31 +1,31 @@
 # dropdown()
 
-Show a list of items displayed as a menu.
+Show a button that toggles a list of links.
 
 ---
 
 ```php {.function-name}
-dropdown( string $title, array $items [, array $options = [] ] ) : string
+dropdown( string $title, array $items [, array $options = [] ] ) : Component
 ```
 
 ## Parameters
 
 $title (string) (Required) Button title.
 
-$items (array) (Required) Multidimensional array.
+$items (array) (Required) Array of items, each item is an array with options.
 
 Options for each item:
 
-| Name       | Type   | Default | Description                                                                  |
-|------------|--------|---------|------------------------------------------------------------------------------|
-| title      | string | ''      | Item title                                                                   |
-| link       | string | ''      | Item link.                                                                   |
-| class      | string | ''      | Item class.                                                                  |
-| new_window | bool   | false   | Open in new window.                                                          |
-| active     | bool   | false   | Active state.                                                                |
-| custom     | string | ''      | Custom HTML in item. If this option is specified, other options are ignored. |
+| Name       | Type   | Default | Description                                               |
+|------------|--------|---------|-----------------------------------------------------------|
+| title      | string | ''      | Item title.                                               |
+| link       | string | ''      | Item link. Without it, the item is shown as plain text.   |
+| class      | string | ''      | Item class.                                               |
+| new_window | bool   | false   | Open the link in a new window.                            |
+| active     | bool   | false   | Mark the item as active.                                  |
+| custom     | string | ''      | Custom HTML. If it is set, the other options are ignored. |
 
-> To create divider add `'divider',` item.
+> Use the string `'divider'` instead of an array to add a divider.
 
 $options (array) (Optional) Additional options.
 
@@ -33,11 +33,11 @@ $options (array) (Optional) Additional options.
 
 | Name       | Type   | Default | Description                                                |
 |------------|--------|---------|------------------------------------------------------------|
-| id         | string | ''      | Dropdown ID.                                               |
+| id         | string | ''      | Wrapper ID.                                                |
 | class      | string | ''      | Class for wrapper.                                         |
-| attributes | array  | []      | Array of custom attributes.                                |
+| attributes | array  | []      | Associative array of custom attributes.                    |
 | item_class | string | ''      | Class for item.                                            |
-| dark       | bool   | false   | Dark dropdown.                                             |
+| dark       | bool   | false   | Use the dark version.                                      |
 | button     | array  | []      | Button options, see [available button options](button.md). |
 
 ## Basic Usage
@@ -88,7 +88,7 @@ echo dropdown('Dropdown', [
 </div>
 ```
 
-## With custom button
+## With a custom button
 
 The dropdown button works with all [button options](button.md).
 
@@ -97,10 +97,10 @@ echo dropdown('Dropdown', [
     ['title' => 'Link 1', 'link' => 'link1.php'],
     ['title' => 'Link 2', 'link' => 'link2.php'],
 ], [
-    'class' => 'd-inline-block',
+    'class'  => 'd-inline-block',
     'button' => [
         'color' => 'success',
-        'size' => 'lg',
+        'size'  => 'lg',
     ],
 ]);
 
@@ -109,9 +109,9 @@ echo dropdown('Dropdown button as link', [
     ['title' => 'Link 2', 'link' => 'link2.php'],
     ['title' => 'Link 3', 'link' => 'link3.php'],
 ], [
-    'class' => 'd-inline-block',
+    'class'  => 'd-inline-block',
     'button' => [
-        'link' => '#',
+        'link'       => '#',
         'no_classes' => true,
     ],
 ]);

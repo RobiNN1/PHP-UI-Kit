@@ -10,7 +10,7 @@ declare(strict_types=1);
 /**
  * Script for generating components
  *
- * Usage: php genfiles component_name [type - cmp|form]
+ * Usage: php genfiles component_name [type - cmp|form, default cmp]
  */
 
 if (PHP_SAPI !== 'cli') {
@@ -22,10 +22,7 @@ if (!isset($_SERVER['argv'][1])) {
     exit(1);
 }
 
-$type = 'form';
-if (isset($_SERVER['argv'][2])) {
-    $type = in_array($_SERVER['argv'][2], ['cmp', 'form']) ? $_SERVER['argv'][2] : 'cmp';
-}
+$type = ($_SERVER['argv'][2] ?? '') === 'form' ? 'form' : 'cmp';
 
 $path = ($type === 'form' ? 'form' : 'components').'/';
 $path_class = $type === 'form' ? ucfirst($path) : '';
@@ -49,14 +46,11 @@ function replace_vars(string $file, array $replacements): string {
     );
 }
 
-$twig_content = file_get_contents(__DIR__.'/stubs/twig.stub');
-file_put_contents(__DIR__.'/../resources/bootstrap5/templates/twig/'.$path.$name.'.twig', $twig_content);
-file_put_contents(__DIR__.'/../resources/fomanticui2/templates/twig/'.$path.$name.'.twig', $twig_content);
-
 file_put_contents(
     __DIR__.'/../src/Components/'.$path_class.$class_name.'.php',
     replace_vars('class', [
-        '{{namespace}}'  => ($type === 'form' ? '\Form' : '').';'.($type === 'form' ? PHP_EOL.PHP_EOL.'use RobiNN\UiKit\Components\Component;' : ''),
+        '{{namespace}}'  => $type === 'form' ? '\Form' : '',
+        '{{use}}'        => $type === 'form' ? PHP_EOL.'use RobiNN\UiKit\Components\Component;'.PHP_EOL : '',
         '{{class_name}}' => $class_name,
         '{{name}}'       => $path.$name,
         '{{title}}'      => str_replace('_', ' ', $name),
@@ -64,7 +58,7 @@ file_put_contents(
 );
 
 file_put_contents(
-    __DIR__.'/../tests/Components/'.$path_class.$class_name.'Test.php',
+    __DIR__.'/../tests/Components/'.$path_class.$class_name.'TestCase.php',
     replace_vars('abstract_test', [
         '{{namespace}}'  => ($type === 'form' ? '\Form' : ''),
         '{{class_name}}' => $class_name,
@@ -77,6 +71,11 @@ $resources = __DIR__.'/../resources/';
 foreach (array_diff((array) scandir($resources), ['.', '..']) as $framework) {
     if (is_file($resources.'/'.$framework.'/config.php')) {
         $fw_name = ucfirst((string) $framework);
+
+        file_put_contents(
+            $resources.$framework.'/templates/twig/'.$path.$name.'.twig',
+            (string) file_get_contents(__DIR__.'/stubs/twig.stub')
+        );
 
         file_put_contents(
             __DIR__.'/../tests/Frameworks/'.$fw_name.'/'.$path_class.$class_name.$fw_name.'Test.php',
